@@ -15,14 +15,18 @@ export const Route = createFileRoute("/team")({
 // Lauren's Company choices, in her order.
 const COMPANIES = ["LILA PHOTO", "Corporate Team", "Worldwide Sales Team"];
 
+// Not shown on the Team page. The rows stay in Airtable: the name picker reads them.
+const HIDDEN_COMPANIES = ["LILA PHOTO"];
+
 function TeamPage() {
   const { data } = useSuspenseQuery(tripQueryOptions);
-  if (data.team.length === 0) {
+  const team = data.team.filter((t) => !HIDDEN_COMPANIES.includes(t.company));
+  if (team.length === 0) {
     return <Quiet>{data.loaded.TEAM ? "No team yet." : "Team not loaded yet."}</Quiet>;
   }
   const companies = [
-    ...COMPANIES.filter((c) => data.team.some((t) => t.company === c)),
-    ...Array.from(new Set(data.team.map((t) => t.company))).filter((c) => !COMPANIES.includes(c)),
+    ...COMPANIES.filter((c) => team.some((t) => t.company === c)),
+    ...Array.from(new Set(team.map((t) => t.company))).filter((c) => !COMPANIES.includes(c)),
   ];
   return (
     <>
@@ -30,7 +34,7 @@ function TeamPage() {
         <section key={c || "other"} className="mb-6">
           <h2 className="ui-label mb-1 text-left">{c || "Team"}</h2>
           <ul className="divide-y divide-border">
-            {data.team
+            {team
               .filter((t) => t.company === c)
               .map((t) => (
                 <Person key={t.id} person={t} />

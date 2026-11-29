@@ -155,7 +155,10 @@ export function ScheduleCard({
   }, [autoOpen, row.id]);
   const noCoverage = isNoCoverage(row);
   // The red marker already says it; don't repeat "Rush Social" as a label.
-  const label = row.rushSocial && row.priority === "Rush Social" ? "" : row.priority;
+  // The pill is the photographer name(s) once Lauren fills them in; nothing until then.
+  // "No Coverage" still shows, since it says the card is not shot.
+  const label =
+    row.photographers.length > 0 ? row.photographers.join(" · ") : noCoverage ? row.priority : "";
 
   if (past && !shown) {
     return (
@@ -204,7 +207,6 @@ export function ScheduleCard({
           {row.location ? (
             <p className="mt-0.5 text-[15px] leading-snug text-muted-foreground">{row.location}</p>
           ) : null}
-          <CardPhotographers names={row.photographers} className="mt-2.5" />
           <RushSocial row={row} className="mt-2.5" />
         </div>
         <ChevronRight aria-hidden className="size-7 shrink-0 text-primary" strokeWidth={2.75} />

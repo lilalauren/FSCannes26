@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { Lines, Quiet } from "@/components/lilapp/ui";
 import type { TeamRow } from "@/lib/airtable.server";
+import { teamPhoto } from "@/lib/cannes-images";
 import { tripQueryOptions } from "@/lib/trip";
 
 export const Route = createFileRoute("/team")({
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/team")({
 });
 
 // Lauren's Company choices, in her order.
-const COMPANIES = ["LILA PHOTO", "Four Seasons"];
+const COMPANIES = ["LILA PHOTO", "Corporate Team", "Worldwide Sales Team"];
 
 function TeamPage() {
   const { data } = useSuspenseQuery(tripQueryOptions);
@@ -43,29 +44,40 @@ function TeamPage() {
 
 /** Plain rows, no boxes: name, role, then tap-to-call and tap-to-email. */
 function Person({ person: t }: { person: TeamRow }) {
+  const photo = teamPhoto(t.name);
   return (
-    <li className="py-3">
-      <p className="text-[16px] font-semibold text-foreground">{t.name}</p>
-      {t.role ? <p className="ui-body text-muted-foreground">{t.role}</p> : null}
-      <div className="flex flex-wrap gap-x-4">
-        {t.phone ? (
-          <a
-            href={`tel:${t.phone.replace(/[^\d+]/g, "")}`}
-            className="inline-flex min-h-10 items-center text-sm font-semibold text-primary"
-          >
-            {t.phone}
-          </a>
-        ) : null}
-        {t.email ? (
-          <a
-            href={`mailto:${t.email}`}
-            className="inline-flex min-h-10 items-center text-sm font-semibold break-all text-primary"
-          >
-            {t.email}
-          </a>
-        ) : null}
+    <li className="flex items-start gap-3 py-3">
+      {photo ? (
+        <img
+          src={photo}
+          alt={t.name}
+          loading="lazy"
+          className="size-16 shrink-0 rounded-full bg-muted object-cover"
+        />
+      ) : null}
+      <div className="min-w-0 flex-1">
+        <p className="text-[16px] font-semibold text-foreground">{t.name}</p>
+        {t.role ? <p className="ui-body text-muted-foreground">{t.role}</p> : null}
+        <div className="flex flex-wrap gap-x-4">
+          {t.phone ? (
+            <a
+              href={`tel:${t.phone.replace(/[^\d+]/g, "")}`}
+              className="inline-flex min-h-10 items-center text-sm font-semibold text-primary"
+            >
+              {t.phone}
+            </a>
+          ) : null}
+          {t.email ? (
+            <a
+              href={`mailto:${t.email}`}
+              className="inline-flex min-h-10 items-center text-sm font-semibold break-all text-primary"
+            >
+              {t.email}
+            </a>
+          ) : null}
+        </div>
+        <Lines text={t.notes} className="text-muted-foreground" />
       </div>
-      <Lines text={t.notes} className="text-muted-foreground" />
     </li>
   );
 }

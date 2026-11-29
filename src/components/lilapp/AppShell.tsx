@@ -17,6 +17,7 @@ const tabs = [
 const TITLES: Record<string, string> = {
   "/": "Schedule",
   "/lookbook": "Lookbook",
+  "/inspiration": "Inspiration",
   "/team": "Team",
   "/briefing": "Briefing",
 };

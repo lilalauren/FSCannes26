@@ -18,8 +18,17 @@ const COMPANIES = ["LILA PHOTO", "Corporate Team", "Worldwide Sales Team"];
 // Not shown on the Team page. The rows stay in Airtable: the name picker reads them.
 const HIDDEN_COMPANIES = ["LILA PHOTO"];
 
-// Listed first, in this order; everyone else follows in Airtable order.
-const LEADS = ["Rainer Stampfer", "Marc Speichert", "Adrian Messerli", "Anne Mansfield"];
+// Listed first within their own section, in this order; everyone else follows in Airtable order.
+const LEADS = [
+  // Corporate Team
+  "Rainer Stampfer",
+  "Marc Speichert",
+  "Adrian Messerli",
+  "Anne Mansfield",
+  // Worldwide Sales Team
+  "Joerg Zimmermann",
+  "Jasmine Lee",
+];
 const leadRank = (name: string) => {
   const i = LEADS.indexOf(name);
   return i === -1 ? LEADS.length : i;

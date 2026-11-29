@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-import { Lines, Quiet } from "@/components/lilapp/ui";
+import { ImageStrip, Lines, Quiet } from "@/components/lilapp/ui";
+import { briefingImages } from "@/lib/cannes-images";
 import { tripQueryOptions } from "@/lib/trip";
 
 export const Route = createFileRoute("/briefing")({
@@ -22,6 +23,9 @@ function BriefingPage() {
         <section key={b.id} className="py-4 first:pt-1">
           <h2 className="ui-label mb-1.5 text-left font-bold text-foreground">{b.topic}</h2>
           <Lines text={b.details} />
+          <div className="mt-3">
+            <ImageStrip images={briefingImages(b.topic)} />
+          </div>
         </section>
       ))}
     </div>

@@ -98,7 +98,7 @@ describe("Airtable mapping", () => {
         },
       ],
       BRIEFING: [
-        { id: "x", createdTime: "", fields: { Topic: "Gear", Sort: 1, Details: "• bag" } },
+        { id: "x", createdTime: "", fields: { Topic: "Chefs", Sort: 1, Details: "• Yoric" } },
       ],
       LOOKBOOK: [{ id: "l", createdTime: "", fields: { Event: "A Legacy of Light", Sort: 1 } }],
     });
@@ -107,7 +107,7 @@ describe("Airtable mapping", () => {
       ["a", "b"],
     );
     assert.equal(trip.schedule[0]!.notes, "• one\n• two");
-    assert.equal(trip.briefing[0]!.topic, "Gear");
+    assert.equal(trip.briefing[0]!.topic, "Chefs");
     assert.equal(trip.lookbook[0]!.event, "A Legacy of Light");
     assert.equal(trip.loaded.TEAM, false);
   });

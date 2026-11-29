@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, CalendarDays, ClipboardList, Users } from "lucide-react";
+import { BookOpen, CalendarDays, ClipboardList, Images, Users } from "lucide-react";
 
 import { OfflineBanner } from "./OfflineBanner";
 import { UpdatesBell } from "./UpdatesBell";
@@ -11,6 +11,7 @@ const tabs = [
   { to: "/lookbook", label: "Lookbook", icon: BookOpen },
   { to: "/team", label: "Team", icon: Users },
   { to: "/briefing", label: "Briefing", icon: ClipboardList },
+  { to: "/inspiration", label: "Inspiration", icon: Images },
 ] as const;
 
 const TITLES: Record<string, string> = {

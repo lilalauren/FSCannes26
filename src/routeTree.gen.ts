@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BriefingRouteImport } from './routes/briefing'
+import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as LookbookRouteImport } from './routes/lookbook'
 import { Route as PickNameRouteImport } from './routes/pick-name'
 import { Route as TeamRouteImport } from './routes/team'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const BriefingRoute = BriefingRouteImport.update({
   id: '/briefing',
   path: '/briefing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspirationRoute = InspirationRouteImport.update({
+  id: '/inspiration',
+  path: '/inspiration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LookbookRoute = LookbookRouteImport.update({
@@ -44,6 +50,7 @@ const TeamRoute = TeamRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/briefing': typeof BriefingRoute
+  '/inspiration': typeof InspirationRoute
   '/lookbook': typeof LookbookRoute
   '/pick-name': typeof PickNameRoute
   '/team': typeof TeamRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/briefing': typeof BriefingRoute
+  '/inspiration': typeof InspirationRoute
   '/lookbook': typeof LookbookRoute
   '/pick-name': typeof PickNameRoute
   '/team': typeof TeamRoute
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/briefing': typeof BriefingRoute
+  '/inspiration': typeof InspirationRoute
   '/lookbook': typeof LookbookRoute
   '/pick-name': typeof PickNameRoute
   '/team': typeof TeamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/briefing' | '/lookbook' | '/pick-name' | '/team'
+  fullPaths:
+    '/' | '/briefing' | '/inspiration' | '/lookbook' | '/pick-name' | '/team'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/briefing' | '/lookbook' | '/pick-name' | '/team'
-  id: '__root__' | '/' | '/briefing' | '/lookbook' | '/pick-name' | '/team'
+  to: '/' | '/briefing' | '/inspiration' | '/lookbook' | '/pick-name' | '/team'
+  id:
+    | '__root__'
+    | '/'
+    | '/briefing'
+    | '/inspiration'
+    | '/lookbook'
+    | '/pick-name'
+    | '/team'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BriefingRoute: typeof BriefingRoute
+  InspirationRoute: typeof InspirationRoute
   LookbookRoute: typeof LookbookRoute
   PickNameRoute: typeof PickNameRoute
   TeamRoute: typeof TeamRoute
@@ -93,6 +111,13 @@ declare module '@tanstack/react-router' {
       path: '/briefing'
       fullPath: '/briefing'
       preLoaderRoute: typeof BriefingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspiration': {
+      id: '/inspiration'
+      path: '/inspiration'
+      fullPath: '/inspiration'
+      preLoaderRoute: typeof InspirationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lookbook': {
@@ -122,6 +147,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BriefingRoute: BriefingRoute,
+  InspirationRoute: InspirationRoute,
   LookbookRoute: LookbookRoute,
   PickNameRoute: PickNameRoute,
   TeamRoute: TeamRoute,
